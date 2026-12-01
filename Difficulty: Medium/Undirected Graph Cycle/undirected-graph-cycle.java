@@ -1,49 +1,44 @@
-import java.util.*;
-
 class Solution {
+    public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+         int V = adj.size();
+                boolean[] visited = new boolean[V];
 
-    boolean dfs(int node, int parent, ArrayList<ArrayList<Integer>> adj, boolean[] vis) {
+                for (int i = 0; i < V; i++) {
 
-        vis[node] = true;
+                    if (!visited[i]) {
 
-        for (int neigh : adj.get(node)) {
+                        Queue<int[]> q = new LinkedList<>();
 
-            if (!vis[neigh]) {
+                        q.add(new int[]{i, -1});
+                        visited[i] = true;
 
-                if (dfs(neigh, node, adj, vis))
-                    return true;
+                        while (!q.isEmpty()) {
 
-            } else if (neigh != parent) {
-                return true;
+                            int[] curr = q.poll();
+
+                            int node = curr[0];
+                            int parent = curr[1];
+
+                            for (int neighbour : adj.get(node)) {
+
+                                if (!visited[neighbour]) {
+
+                                    visited[neighbour] = true;
+
+                                    q.add(new int[]{neighbour, node});
+                                }
+
+                                else if (neighbour != parent) {
+
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                return false;
             }
         }
-
-        return false;
-    }
-
-    public boolean isCycle(int V, int[][] edges) {
-
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-
-        for (int i = 0; i < V; i++)
-            adj.add(new ArrayList<>());
-
-        for (int[] edge : edges) {
-            adj.get(edge[0]).add(edge[1]);
-            adj.get(edge[1]).add(edge[0]);
-        }
-
-        boolean[] vis = new boolean[V];
-
-        for (int i = 0; i < V; i++) {
-
-            if (!vis[i]) {
-
-                if (dfs(i, -1, adj, vis))
-                    return true;
-            }
-        }
-
-        return false;
-    }
-}
+    
